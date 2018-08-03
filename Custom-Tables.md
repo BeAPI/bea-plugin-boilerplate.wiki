@@ -54,3 +54,14 @@ public static function activate() {
 	) $charset_collate AUTO_INCREMENT=1;" );
 }
 ```
+
+# Database schema changes 
+Database schema changes are rare but can exists, you can handle it like WordPress.
+* Store a version id into the options
+* Store a version id into one class constant
+* Compare the current code and the option one
+* If different launch the queries to edit the database
+
+## Examples
+* https://github.com/stuttter/wp-blog-meta/blob/master/wp-blog-meta/includes/classes/class-wp-blog-meta-db-table.php
+* https://github.com/BeAPI/bea-sender/blob/master/inc/class.client.php => use WordPress functions to alter the schema
