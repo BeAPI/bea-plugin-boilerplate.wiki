@@ -16,3 +16,15 @@ $wpdb->sample_table = $wpdb->prefix . 'sample_table';
 ```
 
 Where **sample_table** is the real name of your table. This is important because WordPress will search/replace this name in the case of `switch_to_blog`.
+
+# Global mulsite table
+To make your custom tables compatible with WordPress on mulsite you need to do :
+
+```
+// Plugin tables
+global $wpdb;
+$wpdb->ms_global_tables[]     = 'sample_table';
+$wpdb->sample_table = $wpdb->prefix . 'sample_table';
+```
+
+Where **sample_table** is the real name of your table. This will **not** replace the table name on a **switch_to_blog** call.
