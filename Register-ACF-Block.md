@@ -2,7 +2,9 @@
 
 For better readability, place your ACF blocks in an Acf sub-folder in classes/Blocks.
 
-```
+1. Create your Acf block class
+
+```php
 // Acf Block Example
 namespace BEAPI\Blocks\Acf;
 
@@ -42,6 +44,35 @@ class Block_Example extends Acf_Block {
 }
 ```
 
+
+2. Allow to register your block in Blocks.php class ( https://github.com/BeAPI/bea-plugin-boilerplate/blob/master/classes/Blocks.php#L30 )
+
+```php
+public function register_blocks(): void {
+
+		/**
+		 * Here enter all the blocks class names you need to instantiate
+		 * This have to be instances of \BEA\PB\Block_Interface
+		 */
+		$blocks = [
+			\BEA\PB\Block_Interface\Blocks\Acf\Block_Example::class,
+		];
+
+		$blocks = apply_filters( 'bea_pb_blocks', $blocks );
+
+		array_map(
+			static function ( string $block ) {
+				/* @var $klass Block_Interface */
+				$klass = new $block();
+				$klass->init();
+			},
+			$blocks
+		);
+
+		$this->allow_custom_blocks( $blocks );
+	}
+```
+
 # Methods
 
 ## get_slug
@@ -51,7 +82,7 @@ A unique name that identifies the block (without namespace). For example ‘offi
 Note: A block name can only contain lowercase alphanumeric characters and dashes, and must begin with a letter.
 
 Example
-```
+```php
         public function get_slug(): string {
 		return 'offices';
 	}
@@ -63,7 +94,7 @@ This method is required to parse with default args.
 Array of arguments for registering a block type.
 
 If you want to apply a default configuration on all your ACF blocks, you can modify this default args ( https://github.com/BeAPI/bea-plugin-boilerplate/blob/master/classes/Blocks/Acf_Block.php#L43 ) to modify category for example.
-```
+```php
 [
 				'title'    => $this->get_slug(),
 				'category' => 'common',
@@ -80,7 +111,7 @@ If you want to apply a default configuration on all your ACF blocks, you can mod
 ```
 
 Example to override title in my block
-```
+```php
 	public function get_block_args(): array {
 		return [
 			'title' => 'Offices list',
@@ -95,7 +126,7 @@ All custom code, calculations, etc. should be located here.
 No custom code should be in your template.
 
 Example
-```
+```php
 	public function get_block_data( array $block, $content = '', $is_preview = false, $post_id = 0 ): array {
 		$data = parent::get_block_data( $block, $content, $is_preview, $post_id );
 
@@ -120,7 +151,7 @@ Example
 This method is used to check the mandatory fields for the contributor and display an error in the back office.
 
 Example 
-```
+```php
 	public function validate( array $block, $content = '', $is_preview = false, $post_id = 0 ): \WP_Error {
 		$errors = new \WP_Error();
 		if ( empty( get_field( 'block_title', $block['id'] ) ) ) {
@@ -134,4 +165,75 @@ Example
 
 		return $errors;
 	}
+```
+
+# Templates
+
+All block templates are located in the theme in /components/gutenberg/{plugin-name}/
+
+## Error template
+
+The error template is used to display contribution errors in the back office. ( template-admin-block-invalid.php )
+```php
+<?php
+/**
+ * @var \WP_Error $error_messages
+ */
+
+?>
+
+<?php
+if ( $error_messages->has_errors() ) :
+	?>
+	<div class="components-notice is-error">
+		<div class="components-notice__content">
+			<ul style="padding-left: 10px">
+				<?php
+				foreach ( $error_messages->get_error_messages() as $error_message ) :
+					?>
+					<li>
+					<?php
+						echo esc_html( $error_message );
+					?>
+						</li>
+					<?php
+				endforeach;
+				?>
+			</ul>
+		</div>
+	</div>
+	<?php
+endif;
+```
+
+## Block Example Template
+
+All the templates files are pre-fixed by block-xxxx.php
+
+Example of block-offices.php
+```php
+<?php
+/**
+ * Block Gouvernance
+ *
+ * -- Default data --
+ *
+ * @var string $id
+ * @var string $block_id id attribute allowing for custom "anchor" value
+ * @var bool $block_is_preview True during AJAX preview.
+ * @var string $block_classname list of block classes
+ * @var string $block_content The block inner HTML (empty).
+ * @var int|string $block_post_id The post ID this block is saved to.
+ *
+ * -- Custom data --
+ * @var string $block_title the title of block
+ */
+
+<section 
+	id="<?php echo esc_attr( $block_id ); ?>" 
+	class="block block--<?php echo esc_attr( $block_classname ); ?>">
+	<div class="container">
+           <?php echo esc_html($block_title); ?>
+        </div>
+</section>
 ```
