@@ -1,6 +1,3 @@
-# Context
-By generating your plugin, by default, a block boilerplate is added.
-
 # ACF Block Class
 
 For better readability, place your ACF blocks in an Acf sub-folder in classes/Blocks.
