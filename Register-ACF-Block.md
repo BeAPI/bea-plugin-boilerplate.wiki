@@ -8,35 +8,54 @@ For better readability, place your ACF blocks in an Acf sub-folder in classes/Bl
 // Acf Block Example
 namespace BEAPI\Blocks\Acf;
 
-use BEAPI\Blocks\Acf_Block;
+use BEAPI\Blocks\Acf_Json_Block;
 
-class Block_Example extends Acf_Block {
+class Block_Example extends Acf_Json_Block {
+	/**
+	 * Get slug
+	 *
+	 * @return string
+	 */
 	public function get_slug(): string {
 		return 'offices';
 	}
 
-	public function get_block_args(): array {
-		return [
-			'title' => 'Offices list',
-		];
-	}
-
+	/**
+	 * Return block data
+	 *
+	 * @param array $block
+	 * @param string $content
+	 * @param bool $is_preview
+	 * @param int $post_id
+	 *
+	 * @return array
+	 */
 	public function get_block_data( array $block, $content = '', $is_preview = false, $post_id = 0 ): array {
 		$data = parent::get_block_data( $block, $content, $is_preview, $post_id );
 
 		return wp_parse_args(
 			[
-				'block_offices'    => get_field('xxxx', $block['id'],
-				'block_title' => get_field('ddd', $block['id'],
+				'block_offices' => get_field('offices_items', $block['id'],
+				'block_title'   => get_field('offices_title', $block['id'],
 			],
 			$data
 		);
 	}
 
+	/**
+	 * Validate block
+	 *
+	 * @param array $block
+	 * @param $content
+	 * @param $is_preview
+	 * @param $post_id
+	 *
+	 * @return \WP_Error
+	 */
 	public function validate( array $block, $content = '', $is_preview = false, $post_id = 0 ): \WP_Error {
 		$errors = new \WP_Error();
 		if ( empty( get_field( 'block_title', $block['id'] ) ) ) {
-			$errors->add( '', 'Vous devez contribuer un titre' );
+			$errors->add( '', 'Vous devez contribuer un titre.' );
 		}
 
                 return $errors;
@@ -44,8 +63,39 @@ class Block_Example extends Acf_Block {
 }
 ```
 
+2. Create the `block.json` file in `assets/blocks/offices/` plugin's folder. Rename the `offices` folder with the name of the block defined in `get_slug()` method from the class and add the following JSON schema example below.
 
-2. Allow to register your block in Blocks.php class ( https://github.com/BeAPI/bea-plugin-boilerplate/blob/master/classes/Blocks.php#L30 )
+```json
+{
+	"$schema": "https://advancedcustomfields.com/schemas/json/main/block.json",
+	"name": "sample-blocks/offices",
+	"title": "Offices",
+	"description": "Display a list of offices.",
+	"category": "formatting",
+	"icon": "folder",
+	"acf": {
+		"mode": "auto"
+	},
+	"supports": {
+		"align": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"textdomain": "sample-blocks",
+	"editorStyle": "sample-blocks-hero-front-page-editor-style",
+	"editorScript": "sample-blocks-hero-front-page-editor-script",
+	"style": "sample-blocks-hero-front-page-style",
+	"viewScript": "sample-blocks-hero-front-page-script"
+}
+```
+
+For more informations about the `block.json` content, see [the official documentation](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/).
+
+3. Allow to register your block in Blocks.php class ( https://github.com/BeAPI/bea-plugin-boilerplate/blob/master/classes/Blocks.php#L30 )
 
 ```php
 public function register_blocks(): void {
