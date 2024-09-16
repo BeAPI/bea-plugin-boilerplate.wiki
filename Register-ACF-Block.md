@@ -35,8 +35,8 @@ class Block_Example extends Acf_Json_Block {
 
 		return wp_parse_args(
 			[
-				'block_offices' => get_field('offices_items', $block['id'],
-				'block_title'   => get_field('offices_title', $block['id'],
+				'block_offices' => get_field( 'offices_items', $block['id'] ),
+				'block_title'   => get_field( 'offices_title', $block['id'] ),
 			],
 			$data
 		);
