@@ -95,7 +95,7 @@ class Block_Example extends Acf_Json_Block {
 
 For more informations about the `block.json` content, see [the official documentation](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/).
 
-3. Allow to register your block in Blocks.php class ( https://github.com/BeAPI/bea-plugin-boilerplate/blob/master/classes/Blocks.php#L30 )
+3. Allow to register your block in [Blocks.php class](https://github.com/BeAPI/bea-plugin-boilerplate/blob/master/classes/Blocks.php#L30)
 
 ```php
 public function register_blocks(): void {
