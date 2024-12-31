@@ -278,7 +278,7 @@ Example of block-offices.php
  * -- Custom data --
  * @var string $block_title the title of block
  */
-
+?>
 <section 
 	id="<?php echo esc_attr( $block_id ); ?>" 
 	class="block block--<?php echo esc_attr( $block_classname ); ?>">
