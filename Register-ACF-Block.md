@@ -240,12 +240,8 @@ if ( $error_messages->has_errors() ) :
 			<ul style="padding-left: 10px">
 				<?php
 				foreach ( $error_messages->get_error_messages() as $error_message ) :
-					?>
-					<li>
-					<?php
-						echo esc_html( $error_message );
-					?>
-						</li>
+				        ?>
+					<li><?php echo esc_html( $error_message ); ?></li>
 					<?php
 				endforeach;
 				?>
