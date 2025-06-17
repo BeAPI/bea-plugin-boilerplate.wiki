@@ -275,9 +275,7 @@ Example of block-offices.php
  * @var string $block_title the title of block
  */
 ?>
-<section 
-	id="<?php echo esc_attr( $block_id ); ?>" 
-	class="block block--<?php echo esc_attr( $block_classname ); ?>">
+<section id="<?php echo esc_attr( $block_id ); ?>" class="block block--<?php echo esc_attr( $block_classname ); ?>">
 	<h2><?php echo esc_html( $block_title ); ?></h2>
 </section>
 ```
