@@ -278,8 +278,6 @@ Example of block-offices.php
 <section 
 	id="<?php echo esc_attr( $block_id ); ?>" 
 	class="block block--<?php echo esc_attr( $block_classname ); ?>">
-	<div class="container">
-           <?php echo esc_html($block_title); ?>
-        </div>
+	<h2><?php echo esc_html( $block_title ); ?></h2>
 </section>
 ```
